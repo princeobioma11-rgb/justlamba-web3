@@ -41,6 +41,7 @@
 const eth = parseInt(balance, 16) / 1e18;
 document.getElementById("walletBalance").innerText = "Balance: " + eth.toFixed(4) + " ETH";
       document.getElementById("disconnectBtn").style.display = "inline-block";
+      localStorage.setItem("connected", "metamask");
     };
     async function connectPhantom() {
   const provider = window.phantom?.solana;
@@ -61,6 +62,7 @@ document.getElementById("walletBalance").innerText = "Balance: " + eth.toFixed(4
   document.getElementById("connectBtn").innerText = "Connect Wallet";
       document.getElementById("walletBalance").innerText = "";
       document.getElementById("disconnectBtn").style.display = "none";
+      localStorage.removeItem("connected");
     }
   </script>
   <script type="module">
@@ -85,7 +87,13 @@ window.connectWalletConnect = async function() {
 const eth = parseInt(balance, 16) / 1e18;
 document.getElementById("walletBalance").innerText = "Balance: " + eth.toFixed(4) + " ETH";
   document.getElementById("disconnectBtn").style.display = "inline-block";
+  localStorage.setItem("connected", "walletconnect");
 };
+    window.addEventListener("load", () => {
+  const saved = localStorage.getItem("connected");
+  if (saved === "walletconnect") window.connectWalletConnect();
+  if (saved === "metamask") document.getElementById("connectBtn").click();
+});
 </script>
 </body>
 </html
