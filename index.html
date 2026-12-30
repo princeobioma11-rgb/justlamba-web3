@@ -89,8 +89,11 @@ async function showNetwork() {
   try {
     const chainId = await window.currentProvider.request({ method: "eth_chainId" });
     const names = { "0x1": "Ethereum Mainnet", "0xaa36a7": "Sepolia Testnet", "0x89": "Polygon", "0x38": "BNB Chain" };
+    names["1"] = "Ethereum Mainnet";
+names["11155111"] = "Sepolia Testnet";
     document.getElementById("networkInfo").innerText = "Network: " + (names[chainId] || chainId);
     document.getElementById("switchBtn").style.display = chainId === "0xaa36a7" ? "none" : "inline-block";
+    if (chainId == 11155111) document.getElementById("switchBtn").style.display = "none";
   } catch(e) {}
 }
 async function switchNetwork() {
