@@ -15,7 +15,8 @@
 <button onclick="connectWalletConnect()" style="margin-top:15px; background:#3b99fc; color:white;">Connect Other Wallets</button>
   <p id="walletAddress"></p>
   <p id="walletBalance"></p>
-  <button onclick="disconnectWallet()" style="background:#ef4444;color:white;padding:12px 24px;border:none;border-radius:12px;font-size:16px;">Disconnect</button>
+  <button onclick="disconnectWallet()" style="display:none;background:#ef4444;color:white;padding:12px 24px;border:none;border-radius:12px;font-size:16px;">Disconnect</button>
+  id="disconnectBtn"
   <div style="margin-top:30px;">
   <a href="https://x.com/IAMJUSTLAMBA" style="color:#a78bfa; margin:0 10px;">X</a>
   <a href="https://instagram.com/justlambashy" style="color:#a78bfa; margin:0 10px;">Instagram</a>
@@ -37,6 +38,10 @@
       const addr = accounts[0];
       btn.innerText = "Connected";
       text.innerText = addr.slice(0, 6) + "..." + addr.slice(-4);
+      const balance = await window.ethereum.request({ method: "eth_getBalance", params: [addr, "latest"] });
+const eth = parseInt(balance, 16) / 1e18;
+document.getElementById("walletBalance").innerText = "Balance: " + eth.toFixed(4) + " ETH";
+      document.getElementById("disconnectBtn").style.display = "inline-block";
     };
     async function connectPhantom() {
   const provider = window.phantom?.solana;
@@ -56,6 +61,7 @@
   document.getElementById("walletAddress").innerText = "";
   document.getElementById("connectBtn").innerText = "Connect Wallet";
       document.getElementById("walletBalance").innerText = "";
+      document.getElementById("disconnectBtn").style.display = "none";
     }
   </script>
   <script type="module">
@@ -79,6 +85,7 @@ window.connectWalletConnect = async function() {
   const balance = await provider.request({ method: "eth_getBalance", params: [accounts[0], "latest"] });
 const eth = parseInt(balance, 16) / 1e18;
 document.getElementById("walletBalance").innerText = "Balance: " + eth.toFixed(4) + " ETH";
+  document.getElementById("disconnectBtn").style.display = "inline-block";
 };
 </script>
 </body>
