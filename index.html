@@ -18,7 +18,8 @@
   <button id="disconnectBtn" onclick="disconnectWallet()" style="display:none;background:#ef4444;color:white;padding:12px 24px;border:none;border-radius:12px;font-size:16px;">Disconnect</button>
   <button id="signBtn" onclick="signMessage()" style="display:none; margin-top:15px; background:#22c55e; color:white; padding:12px 20px; border:none; border-radius:10px; font-size:16px;">Sign Message</button>
 <p id="signResult"></p><div style="margin-top:30px;">
-  <a href="https://x.com/IAMJUSTLAMBA" style="color:#a78bfa; margin:0 10px;">X</a>
+  <p id="networkInfo"></p>
+<button id="switchBtn" onclick="switchNetwork()" style="display:none; margin-top:15px; background:#7c3aed; color:white; padding:12px 20px; border:none; border-radius:10px; font-size:16px;">Switch to Sepolia</button><a href="https://x.com/IAMJUSTLAMBA" style="color:#a78bfa; margin:0 10px;">X</a>
   <a href="https://instagram.com/justlambashy" style="color:#a78bfa; margin:0 10px;">Instagram</a>
   <a href="https://www.threads.com/@justlambashy" style="color:#a78bfa; margin:0 10px;">Threads</a>
   </div>
@@ -43,8 +44,10 @@ const eth = parseInt(balance, 16) / 1e18;
 document.getElementById("walletBalance").innerText = "Balance: " + eth.toFixed(4) + " ETH";
       document.getElementById("disconnectBtn").style.display = "inline-block";
       window.currentProvider = window.ethereum;
+      window.currentProvider = window.ethereum;
 window.currentAddress = addr;
 document.getElementById("signBtn").style.display = "inline-block";
+      showNetwork();
       localStorage.setItem("connected", "metamask");
     };
     async function connectPhantom() {
@@ -68,6 +71,8 @@ document.getElementById("signBtn").style.display = "inline-block";
       document.getElementById("disconnectBtn").style.display = "none";
       document.getElementById("signBtn").style.display = "none";
 document.getElementById("signResult").innerText = "";
+      document.getElementById("switchBtn").style.display = "none";
+document.getElementById("networkInfo").innerText = "";
       localStorage.removeItem("connected");
     }
   async function signMessage() {
@@ -79,14 +84,32 @@ document.getElementById("signResult").innerText = "";
     document.getElementById("signResult").innerText = "Signing cancelled";
   }
         }</script>
-  <script type="module">
+  <script>
+async function showNetwork() {
+  try {
+    const chainId = await window.currentProvider.request({ method: "eth_chainId" });
+    const names = { "0x1": "Ethereum Mainnet", "0xaa36a7": "Sepolia Testnet", "0x89": "Polygon", "0x38": "BNB Chain" };
+    document.getElementById("networkInfo").innerText = "Network: " + (names[chainId] || chainId);
+    document.getElementById("switchBtn").style.display = chainId === "0xaa36a7" ? "none" : "inline-block";
+  } catch(e) {}
+}
+async function switchNetwork() {
+  try {
+    await window.currentProvider.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0xaa36a7" }] });
+    showNetwork();
+  } catch(e) {
+    document.getElementById("networkInfo").innerText = "Switch failed, try again";
+  }
+}
+  </script><script type="module">
 import { EthereumProvider } from "https://esm.sh/@walletconnect/ethereum-provider@2.17.0";
 
 window.connectWalletConnect = async function() {
   const provider = await EthereumProvider.init({
     projectId: "d2fdf5ab5a37f3b40a484566676b14f7",
     chains: [1],
-    showQrModal: true,
+    optionalChains: [11155111],
+    showQrMoal: true,
     metadata: {
       name: "Just La M BA",
       description: "Just La M BA Web3",
@@ -105,6 +128,7 @@ document.getElementById("walletBalance").innerText = "Balance: " + eth.toFixed(4
   window.currentProvider = provider;
 window.currentAddress = accounts[0];
 document.getElementById("signBtn").style.display = "inline-block";
+  showNetwork();
 };
     window.addEventListener("load", () => {
   const saved = localStorage.getItem("connected");
