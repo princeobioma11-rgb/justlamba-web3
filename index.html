@@ -1,12 +1,32 @@
+:
 <!DOCTYPE html>
 <html>
 <head>
-<title>Just La M BA</title>
-<link rel="stylesheet" href="style.css">
+  <title>Just La M BA</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>Just La M BA</h1>
-<p>I am learning web3</p>
-<button>Connect Wallet</button>
+  <h1>Just La M BA</h1>
+  <p>I am learning web3</p>
+  <button id="connectBtn">Connect Wallet</button>
+  <p id="walletAddress"></p>
+
+  <script>
+    const btn = document.getElementById("connectBtn");
+    const text = document.getElementById("walletAddress");
+
+    btn.onclick = async () => {
+      if (!window.ethereum) {
+        text.innerText = "Open this site inside MetaMask browser";
+        return;
+      }
+      const accounts = await window.ethereum.request({
+        method: "eth_requestAccounts"
+      });
+      const addr = accounts[0];
+      btn.innerText = "Connected";
+      text.innerText = addr.slice(0, 6) + "..." + addr.slice(-4);
+    };
+  </script>
 </body>
-</html>
+</html
