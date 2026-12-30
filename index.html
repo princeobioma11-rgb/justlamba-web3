@@ -11,6 +11,8 @@
   <button id="connectBtn">Connect Wallet</button>
   <br>
 <button onclick="connectPhantom()" style="margin-top:15px; background:#ab9ff2; color:black;">Connect Phantom</button>
+  <br>
+<button onclick="connectWalletConnect()" style="margin-top:15px; background:#3b99fc; color:white;">Connect Other Wallets</button>
   <p id="walletAddress"></p>
   <div style="margin-top:30px;">
   <a href="https://x.com/IAMJUSTLAMBA" style="color:#a78bfa; margin:0 10px;">X</a>
@@ -49,5 +51,25 @@
   }
       }
   </script>
+  <script type="module">
+import { EthereumProvider } from "https://esm.sh/@walletconnect/ethereum-provider@2.17.0";
+
+window.connectWalletConnect = async function() {
+  const provider = await EthereumProvider.init({
+    projectId: "d2fdf5ab5a37f3b40a484566676b14f7",
+    chains: [1],
+    showQrModal: true,
+    metadata: {
+      name: "Just La M BA",
+      description: "Just La M BA Web3",
+      url: window.location.origin,
+      icons: []
+    }
+  });
+  await provider.enable();
+  const accounts = provider.accounts;
+  document.getElementById("walletAddress").innerText = "Connected: " + accounts[0];
+};
+</script>
 </body>
 </html
