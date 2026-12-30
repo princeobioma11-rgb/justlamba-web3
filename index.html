@@ -68,7 +68,7 @@ window.connectWalletConnect = async function() {
   });
   await provider.enable();
   const accounts = provider.accounts;
-  document.getElementById("walletAddress").innerText = "Connected: " + accounts[0];
+  document.getElementById("walletAddress").innerText = "Connected: " + accounts[0].slice(0,6) + "..." + accounts[0].slice(-4);
 };
 </script>
 </body>
