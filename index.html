@@ -9,6 +9,8 @@
   <h1>Just La M BA</h1>
   <p>I am learning web3</p>
   <button id="connectBtn">Connect Wallet</button>
+  <br>
+<button onclick="connectPhantom()" style="margin-top:15px; background:#ab9ff2; color:black;">Connect Phantom</button>
   <p id="walletAddress"></p>
   <div style="margin-top:30px;">
   <a href="https://x.com/IAMJUSTLAMBA" style="color:#a78bfa; margin:0 10px;">X</a>
@@ -32,6 +34,20 @@
       btn.innerText = "Connected";
       text.innerText = addr.slice(0, 6) + "..." + addr.slice(-4);
     };
+    async function connectPhantom() {
+  const provider = window.phantom?.solana;
+  if (!provider) {
+    alert("Phantom not found. Install Phantom wallet.");
+    window.open("https://phantom.app/", "_blank");
+    return;
+  }
+  try {
+    const resp = await provider.connect();
+    document.getElementById("walletAddress").innerText = "Phantom: " + resp.publicKey.toString();
+  } catch (err) {
+    console.log(err);
+  }
+      }
   </script>
 </body>
 </html
