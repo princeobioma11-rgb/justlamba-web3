@@ -16,7 +16,8 @@
   <p id="walletAddress"></p>
   <p id="walletBalance"></p>
   <button id="disconnectBtn" onclick="disconnectWallet()" style="display:none;background:#ef4444;color:white;padding:12px 24px;border:none;border-radius:12px;font-size:16px;">Disconnect</button>
-  <div style="margin-top:30px;">
+  <button id="signBtn" onclick="signMessage()" style="display:none; margin-top:15px; background:#22c55e; color:white; padding:12px 20px; border:none; border-radius:10px; font-size:16px;">Sign Message</button>
+<p id="signResult"></p><div style="margin-top:30px;">
   <a href="https://x.com/IAMJUSTLAMBA" style="color:#a78bfa; margin:0 10px;">X</a>
   <a href="https://instagram.com/justlambashy" style="color:#a78bfa; margin:0 10px;">Instagram</a>
   <a href="https://www.threads.com/@justlambashy" style="color:#a78bfa; margin:0 10px;">Threads</a>
@@ -41,6 +42,9 @@
 const eth = parseInt(balance, 16) / 1e18;
 document.getElementById("walletBalance").innerText = "Balance: " + eth.toFixed(4) + " ETH";
       document.getElementById("disconnectBtn").style.display = "inline-block";
+      window.currentProvider = window.ethereum;
+window.currentAddress = addr;
+document.getElementById("signBtn").style.display = "inline-block";
       localStorage.setItem("connected", "metamask");
     };
     async function connectPhantom() {
@@ -62,9 +66,19 @@ document.getElementById("walletBalance").innerText = "Balance: " + eth.toFixed(4
   document.getElementById("connectBtn").innerText = "Connect Wallet";
       document.getElementById("walletBalance").innerText = "";
       document.getElementById("disconnectBtn").style.display = "none";
+      document.getElementById("signBtn").style.display = "none";
+document.getElementById("signResult").innerText = "";
       localStorage.removeItem("connected");
     }
-  </script>
+  async function signMessage() {
+  try {
+    const message = "Hello from Just La M BA! I am learning web3.";
+    const signature = await window.currentProvider.request({ method: "personal_sign", params: [message, window.currentAddress] });
+    document.getElementById("signResult").innerText = "Signed ✅ " + signature.slice(0, 20) + "...";
+  } catch(e) {
+    document.getElementById("signResult").innerText = "Signing cancelled";
+  }
+        }</script>
   <script type="module">
 import { EthereumProvider } from "https://esm.sh/@walletconnect/ethereum-provider@2.17.0";
 
@@ -88,6 +102,9 @@ const eth = parseInt(balance, 16) / 1e18;
 document.getElementById("walletBalance").innerText = "Balance: " + eth.toFixed(4) + " ETH";
   document.getElementById("disconnectBtn").style.display = "inline-block";
   localStorage.setItem("connected", "walletconnect");
+  window.currentProvider = provider;
+window.currentAddress = accounts[0];
+document.getElementById("signBtn").style.display = "inline-block";
 };
     window.addEventListener("load", () => {
   const saved = localStorage.getItem("connected");
