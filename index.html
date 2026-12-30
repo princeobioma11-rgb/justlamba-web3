@@ -14,6 +14,7 @@
   <br>
 <button onclick="connectWalletConnect()" style="margin-top:15px; background:#3b99fc; color:white;">Connect Other Wallets</button>
   <p id="walletAddress"></p>
+  <button onclick="disconnectWallet()" style="background:#ef4444;color:white;padding:12px 24px;border:none;border-radius:12px;font-size:16px;">Disconnect</button>
   <div style="margin-top:30px;">
   <a href="https://x.com/IAMJUSTLAMBA" style="color:#a78bfa; margin:0 10px;">X</a>
   <a href="https://instagram.com/justlambashy" style="color:#a78bfa; margin:0 10px;">Instagram</a>
@@ -50,6 +51,10 @@
     console.log(err);
   }
       }
+    function disconnectWallet() {
+  document.getElementById("walletAddress").innerText = "";
+  document.getElementById("connectBtn").innerText = "Connect Wallet";
+    }
   </script>
   <script type="module">
 import { EthereumProvider } from "https://esm.sh/@walletconnect/ethereum-provider@2.17.0";
