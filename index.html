@@ -82,6 +82,9 @@ document.getElementById("signResult").innerText = "";
       document.getElementById("switchBtn").style.display = "none";
 document.getElementById("networkInfo").innerText = "";
       localStorage.removeItem("connected");
+      document.getElementById("phantomBtn").style.display = "inline-block";
+document.getElementById("otherBtn").style.display = "inline-block";
+document.getElementById("sendBtn").style.display = "none";
     }
   async function signMessage() {
   try {
