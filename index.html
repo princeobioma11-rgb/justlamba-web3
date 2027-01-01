@@ -20,7 +20,7 @@
 <p id="signResult"></p><div style="margin-top:30px;">
   <p id="networkInfo"></p>
 <button id="switchBtn" onclick="switchNetwork()" style="display:none; margin-top:15px; background:#7c3aed; color:white; padding:12px 20px; border:none; border-radius:10px; font-size:16px;">Switch to Sepolia</button>
- <br><input id="toAddress" placeholder="Paste receiver address 0x..." style="margin:15px;padding:12px;width:70%;border-radius:8px;"><br><input id="amountEth" placeholder="Amount e.g. 0.001" style="margin:5px;padding:12px;width:70%;border-radius:8px;">
+ <br><input id="toAddress" placeholder="Paste receiver address 0x..." style="display:none;margin:15px;padding:12px;width:70%;border-radius:8px;"><br><input id="amountEth" placeholder="Amount e.g. 0.001" style="display:none;margin:5px;padding:12px;width:70%;border-radius:8px;">
  <br> <button id="sendBtn" onclick="sendEth()" style="display:none; margin-top:15px; background:#22c55e; color:black;">Send ETH</button>
   
 <p id="txResult"></p>
@@ -55,6 +55,8 @@ document.getElementById("walletBalance").innerText = "Balance: " + eth.toFixed(4
 window.currentAddress = addr;
 document.getElementById("signBtn").style.display = "inline-block";
       document.getElementById("sendBtn").style.display = "inline-block";
+      document.getElementById("toAddress").style.display = "inline-block";
+document.getElementById("amountEth").style.display = "inline-block";
       showNetwork();
       localStorage.setItem("connected", "metamask");
     };
@@ -85,6 +87,8 @@ document.getElementById("networkInfo").innerText = "";
       document.getElementById("phantomBtn").style.display = "inline-block";
 document.getElementById("otherBtn").style.display = "inline-block";
 document.getElementById("sendBtn").style.display = "none";
+      document.getElementById("toAddress").style.display = "none";
+document.getElementById("amountEth").style.display = "none";
     }
   async function signMessage() {
   try {
