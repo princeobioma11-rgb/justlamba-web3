@@ -10,9 +10,9 @@
   <p>Building in public on Web3</p>
   <button id="connectBtn">Connect Wallet</button>
   <br>
-<button onclick="connectPhantom()" style="margin-top:15px; background:#ab9ff2; color:black;">Connect Phantom</button>
+<button id="phantomBtn" onclick="connectPhantom()" style="margin-top:15px; background:#ab9ff2; color:black;">Connect Phantom</button>
   <br>
-<button onclick="connectWalletConnect()" style="margin-top:15px; background:#3b99fc; color:white;">Connect Other Wallets</button>
+<button id="otherBtn" onclick="connectWalletConnect()" style="margin-top:15px; background:#3b99fc; color:white;">Connect Other Wallets</button>
   <p id="walletAddress"></p>
   <p id="walletBalance"></p>
   <button id="disconnectBtn" onclick="disconnectWallet()" style="display:none;background:#ef4444;color:white;padding:12px 24px;border:none;border-radius:12px;font-size:16px;">Disconnect</button>
@@ -43,6 +43,8 @@
       });
       const addr = accounts[0];
       btn.innerText = "Connected";
+      document.getElementById("phantomBtn").style.display = "none";
+document.getElementById("otherBtn").style.display = "none";
       text.innerText = addr.slice(0, 6) + "..." + addr.slice(-4);
       const balance = await window.ethereum.request({ method: "eth_getBalance", params: [addr, "latest"] });
 const eth = parseInt(balance, 16) / 1e18;
