@@ -13,7 +13,7 @@
 <button id="phantomBtn" onclick="connectPhantom()" style="margin-top:15px; background:#ab9ff2; color:black;">Connect Phantom</button>
   <br>
 <button id="otherBtn" onclick="connectWalletConnect()" style="margin-top:15px; background:#3b99fc; color:white;">Connect Other Wallets</button>
-  <p id="walletAddress"></p>
+  <p id="walletAddress" onclick="copyAddress()" title="Tap to copy"></p>
   <p id="walletBalance"></p>
   <button id="disconnectBtn" onclick="disconnectWallet()" style="display:none;background:#ef4444;color:white;padding:12px 24px;border:none;border-radius:12px;font-size:16px;">Disconnect</button>
   <button id="signBtn" onclick="signMessage()" style="display:none; margin-top:15px; background:#22c55e; color:white; padding:12px 20px; border:none; border-radius:10px; font-size:16px;">Sign Message</button>
@@ -32,6 +32,13 @@
   <script>
     const btn = document.getElementById("connectBtn");
     const text = document.getElementById("walletAddress");
+    function copyAddress() {
+  if (!window.currentAddress) return;
+  navigator.clipboard.writeText(window.currentAddress);
+  const old = text.innerText;
+  text.innerText = "Copied!";
+  setTimeout(() => text.innerText = old, 1500);
+    }
 
     btn.onclick = async () => {
       if (!window.ethereum) {
