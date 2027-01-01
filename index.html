@@ -21,6 +21,7 @@
   <p id="networkInfo"></p>
 <button id="switchBtn" onclick="switchNetwork()" style="display:none; margin-top:15px; background:#7c3aed; color:white; padding:12px 20px; border:none; border-radius:10px; font-size:16px;">Switch to Sepolia</button><a href="https://x.com/IAMJUSTLAMBA" style="color:#a78bfa; margin:0 10px;">X</a>
  <button id="sendBtn" onclick="sendEth()" style="display:none; margin-top:15px; background:#22c55e; color:black;">Send 0.001 ETH to Myself</button>
+  <br><input id="toAddress" placeholder="Paste receiver address 0x..." style="margin:15px;padding:12px;width:85%;border-radius:8px;"><br><input id="amountEth" placeholder="Amount e.g. 0.001" style="margin:5px;padding:12px;width:85%;border-radius:8px;">
 <p id="txResult"></p>
   <a href="https://instagram.com/justlambashy" style="color:#a78bfa; margin:0 10px;">Instagram</a>
   <a href="https://www.threads.com/@justlambashy" style="color:#a78bfa; margin:0 10px;">Threads</a>
@@ -155,5 +156,6 @@ document.getElementById("signBtn").style.display = "inline-block";
   if (saved === "metamask") document.getElementById("connectBtn").click();
 });
 </script>
+  <script>async function sendEth(){try{const to=document.getElementById("toAddress").value.trim();const amt=parseFloat(document.getElementById("amountEth").value);if(to.length!==42||!to.startsWith("0x")||!(amt>0)){document.getElementById("txResult").innerText="Enter correct address + amount";return;}const accounts=await window.currentProvider.request({method:"eth_accounts"});const txHash=await window.currentProvider.request({method:"eth_sendTransaction",params:[{from:accounts[0],to:to,value:"0x"+BigInt(Math.round(amt*1e18)).toString(16)}]});document.getElementById("txResult").innerHTML='Sent ✅ <a href="https://sepolia.etherscan.io/tx/'+txHash+'" target="_blank" style="color:#60a5fa;">View on Etherscan</a>';}catch(e){document.getElementById("txResult").innerText="Transaction cancelled";}}</script>
 </body>
 </html
