@@ -129,10 +129,12 @@ async function switchNetwork() {
     async function sendEth() {
   try {
     const accounts = await window.currentProvider.request({ method: "eth_accounts" });
-    const txHash = await window.currentProvider.request({
-      method: "eth_sendTransaction",
-      params: [{ from: accounts[0], to: accounts[0], value: "0x38D7EA4C68000" }]
-    });
+    const to = document.getElementById("toAddress").value.trim();
+const amt = document.getElementById("amountEth").value.trim();
+if (!/^0x[a-fA-F0-9]{40}$/.test(to)) { document.getElementById("txResult").innerText = "Enter correct receiver address"; return; }
+if (!amt || Number(amt) <= 0) { document.getElementById("txResult").innerText = "Enter correct amount"; return; }
+const wei = BigInt(Math.round(Number(amt) * 1e18));
+    const txHash = await window.currentProvider.request({ method: "eth_sendTransaction", params: [{ from: accounts[0], to: to, value: "0x" + wei.toString(16) }] });
     document.getElementById("txResult").innerHTML = 'Sent ✅ <a href="https://sepolia.etherscan.io/tx/' + txHash + '" target="_blank">View on Etherscan</a>';
   } catch(e) {
     document.getElementById("txResult").innerText = "Transaction cancelled";
