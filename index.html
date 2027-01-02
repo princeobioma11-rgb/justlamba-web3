@@ -43,7 +43,7 @@ async function refreshBalance() {
 if (!window.currentProvider || !window.currentAddress) return;
 const balance = await window.currentProvider.request({ method: "eth_getBalance", params: [window.currentAddress, "latest"] });
 const eth = parseInt(balance, 16) / 1e18;
-document.getElementById("walletBalance").innerText = "Balance: " + eth.toFixed(4) + " ETH";
+document.getElementById("walletBalance").innerText = "Balance: " + eth.toFixed(6) + " ETH";
 }
     btn.onclick = async () => {
       if (!window.ethereum) {
