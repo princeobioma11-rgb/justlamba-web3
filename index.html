@@ -18,8 +18,13 @@
   <button id="disconnectBtn" onclick="disconnectWallet()" style="display:none;background:#ef4444;color:white;padding:12px 24px;border:none;border-radius:12px;font-size:16px;">Disconnect</button>
   <button id="signBtn" onclick="signMessage()" style="display:none; margin-top:15px; background:#22c55e; color:white; padding:12px 20px; border:none; border-radius:10px; font-size:16px;">Sign Message</button>
 <p id="signResult"></p><div style="margin-top:30px;">
-  <p id="networkInfo"></p>
-<button id="switchBtn" onclick="switchNetwork()" style="display:none; margin-top:15px; background:#7c3aed; color:white; padding:12px 20px; border:none; border-radius:10px; font-size:16px;">Switch to Sepolia</button>
+  <select id="networkSelect" onchange="switchNetwork(this.value)" style="display:none; margin-top:10px;">
+<option value="0xaa36a7">Sepolia Testnet</option>
+<option value="0x1">Ethereum Mainnet</option>
+<option value="0x89">Polygon</option>
+<option value="0x38">BNB Smart Chain</option>
+  </select>
+
  <br><input id="toAddress" placeholder="Paste receiver address 0x..." style="display:none;margin:15px;padding:12px;width:70%;border-radius:8px;"><br><input id="amountEth" placeholder="Amount e.g. 0.001" style="display:none;margin:5px;padding:12px;width:70%;border-radius:8px;">
  <br> <button id="sendBtn" onclick="sendEth()" style="display:none; margin-top:15px; background:#22c55e; color:black;">Send ETH</button>
   
@@ -43,7 +48,7 @@ async function refreshBalance() {
 if (!window.currentProvider || !window.currentAddress) return;
 const balance = await window.currentProvider.request({ method: "eth_getBalance", params: [window.currentAddress, "latest"] });
 const eth = parseInt(balance, 16) / 1e18;
-document.getElementById("walletBalance").innerText = "Balance: " + eth.toFixed(6) + " ETH";
+const chainId = await window.currentProvider.request({method:"eth_chainId"}); const symbol = (chainId==="0x89"||chainId==137)?"POL":(chainId==="0x38"||chainId==56)?"BNB":"ETH"; document.getElementById("walletBalance").innerText = "Balance: " + eth.toFixed(6) + " " + symbol;
 }
     btn.onclick = async () => {
       if (!window.ethereum) {
@@ -93,7 +98,7 @@ document.getElementById("amountEth").style.display = "inline-block";
       document.getElementById("disconnectBtn").style.display = "none";
       document.getElementById("signBtn").style.display = "none";
 document.getElementById("signResult").innerText = "";
-      document.getElementById("switchBtn").style.display = "none";
+      document.getElementById("networkSelect").style.display = "none";
 document.getElementById("networkInfo").innerText = "";
       localStorage.removeItem("connected");
       document.getElementById("phantomBtn").style.display = "inline-block";
@@ -119,14 +124,15 @@ async function showNetwork() {
     names["1"] = "Ethereum Mainnet";
 names["11155111"] = "Sepolia Testnet";
     document.getElementById("networkInfo").innerText = "Network: " + (names[chainId] || chainId);
-    document.getElementById("switchBtn").style.display = chainId === "0xaa36a7" ? "none" : "inline-block";
-    if (chainId == 11155111) document.getElementById("switchBtn").style.display = "none";
+let sel = document.getElementById("networkSelect");
+sel.style.display = "inline-block";
+sel.value = chainId==11155111?"0xaa36a7":chainId==1?"0x1":chainId==137?"0x89":chainId==56?"0x38":chainId;
   } catch(e) {}
 }
-async function switchNetwork() {
+async function switchNetwork(targetChain) {
   try {
-    await window.currentProvider.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0xaa36a7" }] });
-    showNetwork();
+    await window.currentProvider.request({method:"wallet_switchEthereumChain", params:[{chainId: targetChain}]});
+    showNetwork(); refreshBalance();
   } catch(e) {
     document.getElementById("networkInfo").innerText = "Switch failed, try again";
   }
@@ -134,13 +140,15 @@ async function switchNetwork() {
     async function sendEth() {
   try {
     const accounts = await window.currentProvider.request({ method: "eth_accounts" });
+    const chainId = await window.currentProvider.request({ method: "eth_chainId" });
+if ((chainId==="0x1"||chainId==1) && !confirm("You are on Ethereum Mainnet. Real ETH will move. Continue?")) return;
     const to = document.getElementById("toAddress").value.trim();
 const amt = document.getElementById("amountEth").value.trim();
 if (!/^0x[a-fA-F0-9]{40}$/.test(to)) { document.getElementById("txResult").innerText = "Enter correct receiver address"; return; }
 if (!amt || Number(amt) <= 0) { document.getElementById("txResult").innerText = "Enter correct amount"; return; }
 const wei = BigInt(Math.round(Number(amt) * 1e18));
     const txHash = await window.currentProvider.request({ method: "eth_sendTransaction", params: [{ from: accounts[0], to: to, value: "0x" + wei.toString(16) }] });
-    document.getElementById("txResult").innerHTML = 'Sent ✅ <a href="https://sepolia.etherscan.io/tx/' + txHash + '" target="_blank">View on Etherscan</a>';
+    let explorer = (chainId==="0x1"||chainId==1)?"https://etherscan.io/tx/":(chainId==="0x89"||chainId==137)?"https://polygonscan.com/tx/":(chainId==="0x38"||chainId==56)?"https://bscscan.com/tx/":"https://sepolia.etherscan.io/tx/"; document.getElementById("txResult").innerHTML = "Sent ✅ <a href='" + explorer + txHash + "' target='_blank'>View on Explorer</a>";
     refreshBalance();
 setTimeout(refreshBalance, 6000);
 setTimeout(refreshBalance, 15000);
@@ -154,8 +162,8 @@ import { EthereumProvider } from "https://esm.sh/@walletconnect/ethereum-provide
 window.connectWalletConnect = async function() {
   const provider = await EthereumProvider.init({
     projectId: "d2fdf5ab5a37f3b40a484566676b14f7",
-    chains: [1],
-    optionalChains: [11155111],
+    chains: [11155111],
+optionalChains: [1, 137, 56],
     showQrMoal: true,
     metadata: {
       name: "Just La M BA",
@@ -184,6 +192,6 @@ document.getElementById("signBtn").style.display = "inline-block";
   if (saved === "metamask") document.getElementById("connectBtn").click();
 });
 </script>
-  <script>async function sendEth(){try{const to=document.getElementById("toAddress").value.trim();const amt=parseFloat(document.getElementById("amountEth").value);if(to.length!==42||!to.startsWith("0x")||!(amt>0)){document.getElementById("txResult").innerText="Enter correct address + amount";return;}const accounts=await window.currentProvider.request({method:"eth_accounts"});const txHash=await window.currentProvider.request({method:"eth_sendTransaction",params:[{from:accounts[0],to:to,value:"0x"+BigInt(Math.round(amt*1e18)).toString(16)}]});document.getElementById("txResult").innerHTML='Sent ✅ <a href="https://sepolia.etherscan.io/tx/'+txHash+'" target="_blank" style="color:#60a5fa;">View on Etherscan</a>';}catch(e){document.getElementById("txResult").innerText="Transaction cancelled";}}</script>
+  
 </body>
 </html
