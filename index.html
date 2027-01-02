@@ -177,7 +177,7 @@ optionalChains: [1, 137, 56],
   document.getElementById("walletAddress").innerText = "Connected: " + accounts[0].slice(0,6) + "..." + accounts[0].slice(-4);
   const balance = await provider.request({ method: "eth_getBalance", params: [accounts[0], "latest"] });
 const eth = parseInt(balance, 16) / 1e18;
-document.getElementById("walletBalance").innerText = "Balance: " + eth.toFixed(4) + " ETH";
+const symbol = provider.chainId===137?"POL":provider.chainId===56?"BNB":"ETH"; document.getElementById("walletBalance").innerText = "Balance: " + eth.toFixed(6) + " " + symbol;
   document.getElementById("disconnectBtn").style.display = "inline-block";
   localStorage.setItem("connected", "walletconnect");
   window.currentProvider = provider;
