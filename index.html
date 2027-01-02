@@ -129,7 +129,7 @@ names["11155111"] = "Sepolia Testnet";
     document.getElementById("networkInfo").innerText = "Network: " + (names[chainId] || chainId);
     document.getElementById("sendBtn").innerText=chainId=="0x38"?"Send BNB":"Send ETH";
 let sym=chainId=="0x38"?"BNB":chainId=="0x89"?"POL":"ETH";document.getElementById("sendBtn").innerText="Send "+sym;let b=document.getElementById("walletBalance");if(b)b.innerText=b.innerText.replace(/ETH|BNB|POL/,sym);
-sel.style.display = "inline-block";
+let sel=document.getElementById("networkSel");sel.style.display="inline-block";
 sel.value=chainId;
   } catch(e) {}
 }
