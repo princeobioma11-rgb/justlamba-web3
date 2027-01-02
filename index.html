@@ -49,6 +49,7 @@ if (!window.currentProvider || !window.currentAddress) return;
 const balance = await window.currentProvider.request({ method: "eth_getBalance", params: [window.currentAddress, "latest"] });
 const eth = parseInt(balance, 16) / 1e18;
 const chainId = await window.currentProvider.request({method:"eth_chainId"}); const symbol = (chainId==="0x89"||chainId==137)?"POL":(chainId==="0x38"||chainId==56)?"BNB":"ETH"; document.getElementById("walletBalance").innerText = "Balance: " + eth.toFixed(6) + " " + symbol;
+  showNetwork();
 }
     btn.onclick = async () => {
       if (!window.ethereum) {
@@ -98,7 +99,6 @@ document.getElementById("amountEth").style.display = "inline-block";
       document.getElementById("disconnectBtn").style.display = "none";
       document.getElementById("signBtn").style.display = "none";
 document.getElementById("signResult").innerText = "";
-      document.getElementById("networkSelect").style.display = "none";
 document.getElementById("networkInfo").innerText = "";
       localStorage.removeItem("connected");
       document.getElementById("phantomBtn").style.display = "inline-block";
