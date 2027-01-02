@@ -39,7 +39,12 @@
   text.innerText = "Copied!";
   setTimeout(() => text.innerText = old, 1500);
     }
-
+async function refreshBalance() {
+if (!window.currentProvider || !window.currentAddress) return;
+const balance = await window.currentProvider.request({ method: "eth_getBalance", params: [window.currentAddress, "latest"] });
+const eth = parseInt(balance, 16) / 1e18;
+document.getElementById("walletBalance").innerText = "Balance: " + eth.toFixed(4) + " ETH";
+}
     btn.onclick = async () => {
       if (!window.ethereum) {
         text.innerText = "Open this site inside MetaMask browser";
@@ -136,6 +141,9 @@ if (!amt || Number(amt) <= 0) { document.getElementById("txResult").innerText = 
 const wei = BigInt(Math.round(Number(amt) * 1e18));
     const txHash = await window.currentProvider.request({ method: "eth_sendTransaction", params: [{ from: accounts[0], to: to, value: "0x" + wei.toString(16) }] });
     document.getElementById("txResult").innerHTML = 'Sent ✅ <a href="https://sepolia.etherscan.io/tx/' + txHash + '" target="_blank">View on Etherscan</a>';
+    refreshBalance();
+setTimeout(refreshBalance, 6000);
+setTimeout(refreshBalance, 15000);
   } catch(e) {
     document.getElementById("txResult").innerText = "Transaction cancelled";
   }
