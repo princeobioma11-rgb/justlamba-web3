@@ -19,6 +19,7 @@
   <br><button id="signBtn" onclick="signMessage()" style="display:none;margin-top:11px;padding:15px;width:85%;max-width:340px;font-size:18px;font-weight:bold;background:#22c55e;color:white;border:none;border-radius:12px;">Sign Message</button>
 <p id="status" style="font-size:17px;line-height:1.6;word-break:break-all;padding:0 15px;"></p>
   <p id="networkInfo" style="font-size:17px;font-weight:bold;"></p>
+  <button id="explorerBtn" onclick="openExplorer()" style="display:none;margin:10px;width:85%;max-width:340px;padding:12px;font-size:16px;font-weight:bold;background:#1e1e2e;color:#a78bfa;border:2px solid #a78bfa;border-radius:12px;">View on Explorer</button>
   <select id="networkSel" onchange="switchNetwork(this.value)" style="display:none;margin-top:10px;font-size:18px;padding:12px 16px;width:85%;max-width:340px;border-radius:12px;border:2px solid #a78bfa;background:#1e1e2e;color:white;font-weight:bold;">
 <option value="0xaa36a7">Sepolia Testnet</option>
 <option value="0x1">Ethereum Mainnet</option>
@@ -45,6 +46,12 @@
   text.innerText = "Copied!";
   setTimeout(() => text.innerText = old, 1500);
     }
+    function openExplorer() {
+if (!window.currentAddress) return;
+const c = window.currentProvider && window.currentProvider.chainId;
+const base = (c === "0x38" || c === 56) ? "https://bscscan.com/address/" : "https://etherscan.io/address/";
+window.open(base + window.currentAddress, "_blank");
+    }
 async function refreshBalance() {
 if (!window.currentProvider || !window.currentAddress) return;
 const balance = await window.currentProvider.request({ method: "eth_getBalance", params: [window.currentAddress, "latest"] });
@@ -69,6 +76,7 @@ document.getElementById("otherBtn").style.display = "none";
 const eth = parseInt(balance, 16) / 1e18;
 document.getElementById("walletBalance").innerText = "Balance: " + eth.toFixed(6) + " ETH";
       document.getElementById("disconnectBtn").style.display = "inline-block";
+      document.getElementById("explorerBtn").style.display = "inline-block";
       window.currentProvider = window.ethereum;
       window.currentProvider = window.ethereum;
 window.currentAddress = addr;
@@ -98,6 +106,7 @@ document.getElementById("amountEth").style.display = "inline-block";
   document.getElementById("connectBtn").innerText = "Connect Wallet";
       document.getElementById("walletBalance").innerText = "";
       document.getElementById("disconnectBtn").style.display = "none";
+      document.getElementById("explorerBtn").style.display = "none";
       document.getElementById("signBtn").style.display = "none";
 document.getElementById("signResult").innerText = "";
 document.getElementById("networkInfo").innerText = "";
