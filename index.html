@@ -185,6 +185,7 @@ const symbol = provider.chainId===137?"POL":provider.chainId===56?"BNB":"ETH"; d
 window.currentAddress = accounts[0];
 document.getElementById("signBtn").style.display = "inline-block";
   showNetwork();
+  document.getElementById("networkInfo").style.display="block";document.getElementById("networkInfo").innerText="Network ID: "+provider.chainId;
   document.getElementById("sendBtn").style.display = "inline-block";
 };
     window.addEventListener("load", () => {
