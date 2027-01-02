@@ -126,6 +126,7 @@ async function showNetwork() {
     names["1"] = "Ethereum Mainnet";
 names["11155111"] = "Sepolia Testnet";
     document.getElementById("networkInfo").innerText = "Network: " + (names[chainId] || chainId);
+    document.getElementById("sendBtn").innerText=chainId=="0x38"?"Send BNB":"Send ETH";
 let sel = document.getElementById("networkSel");
 sel.style.display = "inline-block";
 sel.value = chainId==11155111?"0xaa36a7":chainId==1?"0x1":chainId==137?"0x89":chainId==56?"0x38":chainId;
