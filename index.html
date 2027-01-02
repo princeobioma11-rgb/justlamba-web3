@@ -158,7 +158,7 @@ setTimeout(refreshBalance, 15000);
       }
   </script><script type="module">
 import { EthereumProvider } from "https://esm.sh/@walletconnect/ethereum-provider@2.17.0";
-
+setInterval(showNetwork, 3000);
 window.connectWalletConnect = async function() {
   const provider = await EthereumProvider.init({
     projectId: "d2fdf5ab5a37f3b40a484566676b14f7",
