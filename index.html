@@ -119,6 +119,7 @@ document.getElementById("amountEth").style.display = "none";
   <script>
 async function showNetwork() {
   try {
+    document.getElementById('networkInfo').innerText='Network: checking...'; document.getElementById('networkInfo').style.display='block';
     const chainId = await window.currentProvider.request({ method: "eth_chainId" });
     const names = { "0x1": "Ethereum Mainnet", "0xaa36a7": "Sepolia Testnet", "0x89": "Polygon", "0x38": "BNB Chain" };
     names["1"] = "Ethereum Mainnet";
