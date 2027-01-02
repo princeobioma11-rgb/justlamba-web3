@@ -18,7 +18,8 @@
   <button id="disconnectBtn" onclick="disconnectWallet()" style="display:none;background:#ef4444;color:white;padding:12px 24px;border:none;border-radius:12px;font-size:16px;">Disconnect</button>
   <button id="signBtn" onclick="signMessage()" style="display:none; margin-top:15px; background:#22c55e; color:white; padding:12px 20px; border:none; border-radius:10px; font-size:16px;">Sign Message</button>
 <p id="signResult"></p><div style="margin-top:30px;">
-  <select id="networkSelect" onchange="switchNetwork(this.value)" style="display:none; margin-top:10px;">
+  <p id="networkInfo"></p>
+  <select id="networkSel" onchange="switchNetwork(this.value)" style="display:none; margin-top:10px;">
 <option value="0xaa36a7">Sepolia Testnet</option>
 <option value="0x1">Ethereum Mainnet</option>
 <option value="0x89">Polygon</option>
