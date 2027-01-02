@@ -49,7 +49,7 @@ async function refreshBalance() {
 if (!window.currentProvider || !window.currentAddress) return;
 const balance = await window.currentProvider.request({ method: "eth_getBalance", params: [window.currentAddress, "latest"] });
 const eth = parseInt(balance, 16) / 1e18;
-const chainId = await window.currentProvider.request({method:"eth_chainId"}); const symbol = (chainId==="0x89"||chainId==137)?"POL":(chainId==="0x38"||chainId==56)?"BNB":"ETH"; document.getElementById("walletBalance").innerText = "Balance: " + eth.toFixed(6) + " " + symbol;
+let c=window.currentProvider.chainId;const chainId=typeof c=="number"?"0x"+c.toString(16):c;const symbol=(chainId=="0x89"||chainId==137)?"POL":(chainId=="0x38"||chainId==56)?"BNB":"ETH";
   showNetwork();
 }
     btn.onclick = async () => {
